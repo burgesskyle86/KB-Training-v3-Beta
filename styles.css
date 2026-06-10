@@ -1,0 +1,292 @@
+:root {
+  --bg: #f4f4f4;
+  --card: #ffffff;
+  --text: #111111;
+  --muted: #555555;
+  --border: #d7d7d7;
+  --accent: #111111;
+  --danger: #b00020;
+  --soft: #fff8df;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-header {
+  background: var(--accent);
+  color: white;
+  padding: 18px 16px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.app-header p {
+  margin: 4px 0 0;
+  color: #dddddd;
+  font-size: 14px;
+}
+
+main {
+  max-width: 820px;
+  margin: auto;
+  padding: 14px;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.dashboard-card {
+  background: var(--soft);
+  border: 1px solid #e2c866;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+button, select, input, textarea {
+  font: inherit;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid var(--accent);
+  background: white;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+button.primary {
+  background: var(--accent);
+  color: white;
+  font-weight: bold;
+}
+
+button.back {
+  width: auto;
+  padding: 9px 12px;
+  margin-bottom: 14px;
+}
+
+button.danger {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+select, input, textarea {
+  width: 100%;
+  padding: 11px;
+  border-radius: 9px;
+  border: 1px solid #aaaaaa;
+  background: white;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+textarea {
+  min-height: 58px;
+  resize: vertical;
+}
+
+.exercise-card, .history-card, .progress-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px;
+  margin-bottom: 12px;
+}
+
+.exercise-title {
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 3px;
+}
+
+.target, .previous {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.previous {
+  background: #f1f1f1;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+.small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (display-mode: standalone) {
+  .app-header {
+    padding-top: 28px;
+  }
+}
+
+.template-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.exercise-topline {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: start;
+}
+
+.exercise-meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.card-actions, .edit-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.edit-actions {
+  margin: 10px 0;
+}
+
+button.mini {
+  width: auto;
+  padding: 7px 9px;
+  border-radius: 8px;
+  margin-bottom: 0;
+  font-size: 13px;
+}
+
+button.mini.wide {
+  flex: 1;
+}
+
+.danger-text {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.custom-weight {
+  margin-top: -4px;
+}
+
+@media (max-width: 520px) {
+  .template-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.exercise-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.mini-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.mini-buttons button {
+  width: 38px;
+  padding: 8px 0;
+  margin-bottom: 0;
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.button-row button,
+.workout-actions button,
+.choose-btn {
+  margin-bottom: 0;
+}
+
+.workout-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+button.mini-danger {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.library-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px;
+  margin-bottom: 12px;
+}
+
+.library-card .choose-btn {
+  margin-top: 10px;
+}
+
+@media (max-width: 520px) {
+  .button-row,
+  .workout-actions {
+    grid-template-columns: 1fr;
+  }
+}

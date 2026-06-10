@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KB Training</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#111111" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>KB Training</h1>
+      <p>Strength Day • Athletic Day • Growth Day</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeScreen" class="screen active">
+      <div class="dashboard-card">
+        <div>
+          <span class="label">Last workout</span>
+          <strong id="lastWorkout">None yet</strong>
+        </div>
+        <div>
+          <span class="label">Next suggested</span>
+          <strong id="nextWorkout">Strength Day</strong>
+        </div>
+      </div>
+
+      <button class="primary" data-nav="workoutScreen">Start Workout</button>
+      <button data-nav="historyScreen">History</button>
+      <button data-nav="progressScreen">Progress</button>
+      <button data-nav="libraryScreen">Exercise Library</button>
+      <button id="exportBackup" type="button">Export Backup</button>
+      <button id="importBackup" type="button">Import Backup</button>
+      <input id="backupFile" type="file" accept="application/json,.json" hidden />
+    </section>
+
+    <section id="workoutScreen" class="screen">
+      <button class="back" data-nav="homeScreen">Back</button>
+
+      <label for="workoutSelect">Workout performed</label>
+      <select id="workoutSelect">
+        <option>Strength Day</option>
+        <option>Athletic Day</option>
+        <option>Growth Day</option>
+      </select>
+
+      <div class="workout-actions">
+        <button id="addExercise" type="button">Add Exercise</button>
+        <button id="resetTemplates" type="button" class="danger">Reset Workout Templates</button>
+      </div>
+
+      <div id="exerciseList"></div>
+
+      <button id="saveWorkout" class="primary">Save Workout</button>
+      <button id="clearWorkout">Clear Current Inputs</button>
+    </section>
+
+    <section id="libraryScreen" class="screen">
+      <button class="back" data-nav="workoutScreen">Back</button>
+      <h2 id="libraryTitle">Exercise Library</h2>
+      <input id="librarySearch" placeholder="Search exercise, muscle, equipment..." />
+      <select id="categoryFilter"></select>
+      <div id="libraryList" class="empty">Loading exercises...</div>
+    </section>
+
+    <section id="historyScreen" class="screen">
+      <button class="back" data-nav="homeScreen">Back</button>
+      <h2>History</h2>
+      <div id="historyList" class="empty">No saved workouts yet.</div>
+      <button id="exportBackupHistory" type="button">Export Backup</button>
+      <button id="importBackupHistory" type="button">Import Backup</button>
+      <button id="deleteHistory" class="danger">Delete All History</button>
+    </section>
+
+    <section id="progressScreen" class="screen">
+      <button class="back" data-nav="homeScreen">Back</button>
+      <h2>Progress</h2>
+      <div id="progressList" class="empty">Save a workout to see progress.</div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
